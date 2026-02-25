@@ -1,264 +1,185 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-    ArrowRight,
-    BrainCircuit,
-    ShieldCheck,
-    Zap,
-    BarChart3,
-    Lock,
-    MessageSquare,
-    Github,
-    ChevronRight,
-    Sparkles,
-    Target,
-    Activity
+    ArrowRight, BrainCircuit, ShieldCheck, Zap,
+    BarChart3, Lock, MessageSquare, Github,
+    ChevronRight, Sparkles, Target, Activity
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const Particle = ({ style }) => (
-    <div
-        className="absolute rounded-full pointer-events-none"
-        style={{
-            width: Math.random() * 4 + 2 + 'px',
-            height: Math.random() * 4 + 2 + 'px',
-            background: `rgba(139, 92, 246, ${Math.random() * 0.5 + 0.1})`,
-            animation: `particle-drift ${Math.random() * 15 + 10}s linear infinite`,
-            animationDelay: `${Math.random() * 10}s`,
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            ...style
-        }}
-    />
-);
+const fadeUp = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0 } };
 
 const Landing = () => {
     const features = [
-        {
-            icon: <MessageSquare size={22} />,
-            color: 'from-violet-500 to-purple-700',
-            glow: 'rgba(139,92,246,0.4)',
-            title: "AI Student Support",
-            desc: "Instant, intelligent answers to every academic query — powered by a state-of-the-art language model."
-        },
-        {
-            icon: <BrainCircuit size={22} />,
-            color: 'from-indigo-500 to-blue-700',
-            glow: 'rgba(99,102,241,0.4)',
-            title: "Explainable AI (XAI)",
-            desc: "Every response comes with transparent reasoning. No more black-box AI — understand the logic behind every answer."
-        },
-        {
-            icon: <Zap size={22} />,
-            color: 'from-fuchsia-500 to-pink-700',
-            glow: 'rgba(217,70,239,0.4)',
-            title: "Confidence Scoring",
-            desc: "Live confidence levels for every response, so you always know when to double-check."
-        },
-        {
-            icon: <BarChart3 size={22} />,
-            color: 'from-cyan-500 to-blue-600',
-            glow: 'rgba(6,182,212,0.4)',
-            title: "Admin Analytics",
-            desc: "Deep insights into student queries, intent distribution, and AI performance metrics."
-        },
-        {
-            icon: <Lock size={22} />,
-            color: 'from-emerald-500 to-teal-700',
-            glow: 'rgba(16,185,129,0.4)',
-            title: "Secure Auth",
-            desc: "Enterprise-grade JWT authentication to keep student data private and secure."
-        },
-        {
-            icon: <ShieldCheck size={22} />,
-            color: 'from-orange-500 to-amber-600',
-            glow: 'rgba(245,158,11,0.4)',
-            title: "GDPR Compliant",
-            desc: "Built from the ground up with privacy, transparency, and ethics at its core."
-        }
+        { icon: <MessageSquare size={20} />, color: 'from-violet-500 to-purple-700', glow: '#8b5cf6', title: "AI Student Support", desc: "Instant, intelligent answers to every academic query powered by a state-of-the-art language model." },
+        { icon: <BrainCircuit size={20} />, color: 'from-indigo-500 to-blue-700', glow: '#6366f1', title: "Explainable AI (XAI)", desc: "Every response comes with transparent reasoning — no more black-box AI decisions." },
+        { icon: <Zap size={20} />, color: 'from-fuchsia-500 to-pink-600', glow: '#d946ef', title: "Confidence Scoring", desc: "Live confidence percentages on every response so you always know how reliable the answer is." },
+        { icon: <BarChart3 size={20} />, color: 'from-cyan-500 to-blue-600', glow: '#06b6d4', title: "Admin Analytics", desc: "Deep insights into student queries, intent distribution, and AI performance metrics." },
+        { icon: <Lock size={20} />, color: 'from-emerald-500 to-teal-600', glow: '#10b981', title: "Secure Auth", desc: "Enterprise-grade JWT authentication keeping every student's data private and safe." },
+        { icon: <ShieldCheck size={20} />, color: 'from-orange-500 to-amber-500', glow: '#f59e0b', title: "GDPR Compliant", desc: "Built for privacy, transparency, and ethical AI from the ground up." }
     ];
 
     const steps = [
-        { step: "01", name: "User Query", detail: "Student asks any academic question", icon: <MessageSquare size={20} /> },
-        { step: "02", name: "Intent Analysis", detail: "NLP classifies the intent in real-time", icon: <Target size={20} /> },
-        { step: "03", name: "XAI Reasoning", detail: "Explainability layer adds transparency", icon: <BrainCircuit size={20} /> },
-        { step: "04", name: "Smart Output", detail: "Confident response with full reasoning", icon: <Activity size={20} /> }
+        { num: '01', name: 'User Query', detail: 'Student asks anything', icon: <MessageSquare size={18} /> },
+        { num: '02', name: 'Intent Analysis', detail: 'NLP classifies in real-time', icon: <Target size={18} /> },
+        { num: '03', name: 'XAI Reasoning', detail: 'Explainability layer activates', icon: <BrainCircuit size={18} /> },
+        { num: '04', name: 'Smart Output', detail: 'Response with full reasoning', icon: <Activity size={18} /> }
     ];
 
     return (
-        <div className="min-h-screen bg-hero-pattern bg-grid relative overflow-x-hidden">
-            {/* Ambient particles */}
-            {Array.from({ length: 12 }).map((_, i) => (
-                <Particle key={i} />
-            ))}
+        <div className="min-h-screen bg-[#060608] overflow-x-hidden">
 
-            {/* Background ambient orbs */}
-            <div className="fixed top-0 left-0 w-[800px] h-[800px] bg-violet-600/8 blur-[200px] rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2" />
-            <div className="fixed bottom-0 right-0 w-[600px] h-[600px] bg-indigo-600/6 blur-[180px] rounded-full pointer-events-none translate-x-1/3 translate-y-1/3" />
+            {/* ── Ambient Glows ── */}
+            <div style={{ position: 'fixed', top: '-200px', left: '-200px', width: '700px', height: '700px', background: 'radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
+            <div style={{ position: 'fixed', bottom: '-200px', right: '-200px', width: '600px', height: '600px', background: 'radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
 
-            {/* ─── NAVIGATION ─── */}
-            <nav className="fixed top-0 w-full z-50 glass border-b border-white/[0.06] px-6 py-4">
-                <div className="max-w-7xl mx-auto flex justify-between items-center">
-                    <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl icon-gradient flex items-center justify-center animate-glow-pulse">
-                            <BrainCircuit className="text-primary-ext" size={20} />
+            {/* ── NAVBAR ── */}
+            <nav style={{
+                position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
+                background: 'rgba(6,6,8,0.85)',
+                backdropFilter: 'blur(20px)',
+                borderBottom: '1px solid rgba(255,255,255,0.07)'
+            }}>
+                <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px', height: '64px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <BrainCircuit size={18} color="#fff" />
                         </div>
-                        <span className="font-bold text-xl tracking-tight">
-                            <span className="gradient-text">XAI</span> Support
+                        <span style={{ fontWeight: 800, fontSize: '18px', letterSpacing: '-0.3px' }}>
+                            <span className="gradient-text">XAI</span> <span style={{ color: '#fff' }}>Support</span>
                         </span>
                     </div>
 
-                    <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
-                        <a href="#features" className="hover:text-white transition-colors">Features</a>
-                        <a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a>
-                        <a href="#" className="hover:text-white transition-colors">Docs</a>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '32px', fontSize: '14px' }}>
+                        <a href="#features" style={{ color: '#9ca3af', textDecoration: 'none' }} onMouseOver={e => e.currentTarget.style.color = '#fff'} onMouseOut={e => e.currentTarget.style.color = '#9ca3af'}>Features</a>
+                        <a href="#how-it-works" style={{ color: '#9ca3af', textDecoration: 'none' }} onMouseOver={e => e.currentTarget.style.color = '#fff'} onMouseOut={e => e.currentTarget.style.color = '#9ca3af'}>How It Works</a>
                     </div>
 
-                    <div className="flex items-center gap-3">
-                        <Link to="/login" className="text-gray-400 hover:text-white transition-colors text-sm font-medium px-4 py-2">
-                            Login
-                        </Link>
-                        <Link
-                            to="/login"
-                            className="btn-primary px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2"
-                        >
-                            Get Started <ArrowRight size={16} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                        <Link to="/login" style={{ color: '#9ca3af', textDecoration: 'none', fontSize: '14px', fontWeight: 500 }}>Login</Link>
+                        <Link to="/login" className="btn-primary" style={{ padding: '10px 20px', borderRadius: '12px', fontWeight: 700, fontSize: '14px', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            Get Started <ArrowRight size={15} />
                         </Link>
                     </div>
                 </div>
             </nav>
 
-            {/* ─── HERO SECTION ─── */}
-            <section className="pt-36 pb-24 px-6 max-w-7xl mx-auto flex flex-col items-center text-center relative">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.9, ease: [0.4, 0, 0.2, 1] }}
-                    className="space-y-8 max-w-5xl"
-                >
-                    {/* Badge */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.1, duration: 0.5 }}
-                        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-sm font-medium"
-                    >
-                        <Sparkles size={14} className="text-violet-400" />
-                        Project Explainable AI v1.0 — Now Live
+            {/* ── HERO ── */}
+            <section style={{ paddingTop: '130px', paddingBottom: '80px', textAlign: 'center', position: 'relative', zIndex: 1 }}>
+                <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 24px' }}>
+                    <motion.div initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.7 }}>
+                        {/* Badge */}
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '999px', background: 'rgba(139,92,246,0.12)', border: '1px solid rgba(139,92,246,0.3)', color: '#c4b5fd', fontSize: '13px', fontWeight: 600, marginBottom: '32px' }}>
+                            <Sparkles size={13} /> Project Explainable AI v1.0 — Now Live
+                        </div>
+
+                        {/* Headline */}
+                        <h1 style={{ fontSize: 'clamp(42px, 7vw, 80px)', fontWeight: 900, lineHeight: 1.06, letterSpacing: '-1.5px', margin: '0 0 24px', color: '#fff' }}>
+                            Transparent AI<br />
+                            <span className="gradient-text text-glow">Support for Every</span><br />
+                            Student
+                        </h1>
+
+                        <p style={{ color: '#9ca3af', fontSize: '17px', lineHeight: 1.7, maxWidth: '580px', margin: '0 auto 40px' }}>
+                            An intelligent chatbot that doesn't just answer —&nbsp;
+                            <span style={{ color: '#a78bfa', fontWeight: 500 }}>it explains its reasoning</span>.
+                            Built for academic transparency and student empowerment.
+                        </p>
+
+                        {/* Buttons */}
+                        <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '52px' }}>
+                            <Link to="/login" className="btn-primary" style={{ padding: '15px 32px', borderRadius: '14px', fontWeight: 700, fontSize: '16px', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 0 30px rgba(139,92,246,0.35)' }}>
+                                Start Chatting <ArrowRight size={19} />
+                            </Link>
+                            <a href="#features" style={{ padding: '15px 32px', borderRadius: '14px', fontWeight: 700, fontSize: '16px', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', color: '#e5e7eb' }}>
+                                <Activity size={18} style={{ color: '#a78bfa' }} /> Explore Features
+                            </a>
+                        </div>
+
+                        {/* Stats */}
+                        <div style={{ display: 'flex', justifyContent: 'center', gap: '48px', flexWrap: 'wrap' }}>
+                            {[{ v: '98.4%', l: 'Accuracy Rate' }, { v: '12.5k+', l: 'Students Served' }, { v: '<100ms', l: 'Avg Response' }].map((s, i) => (
+                                <div key={i} style={{ textAlign: 'center' }}>
+                                    <div className="gradient-text" style={{ fontSize: '22px', fontWeight: 800 }}>{s.v}</div>
+                                    <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '2px' }}>{s.l}</div>
+                                </div>
+                            ))}
+                        </div>
                     </motion.div>
+                </div>
 
-                    {/* Headline */}
-                    <h1 className="text-6xl md:text-8xl font-black tracking-tight leading-[1.05]">
-                        <span className="text-white">Transparent AI</span>
-                        <br />
-                        <span className="gradient-text text-glow">Support for Every</span>
-                        <br />
-                        <span className="text-white">Student</span>
-                    </h1>
-
-                    <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-                        An intelligent chatbot that doesn't just answer — it <span className="text-violet-400 font-medium">explains its reasoning</span>.
-                        Built for academic transparency and student empowerment.
-                    </p>
-
-                    {/* CTA Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                        <Link
-                            to="/login"
-                            className="btn-primary px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2 shadow-2xl shadow-violet-500/30"
-                        >
-                            Start Chatting <ArrowRight size={20} />
-                        </Link>
-                        <button className="glass-2 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-white/10 transition-all flex items-center justify-center gap-2 border-gradient">
-                            <Activity size={20} className="text-violet-400" />
-                            View Analytics Demo
-                        </button>
-                    </div>
-
-                    {/* Social proof */}
-                    <div className="flex items-center justify-center gap-8 pt-6 text-sm text-gray-500">
-                        {[
-                            { val: '98.4%', label: 'Accuracy Rate' },
-                            { val: '12.5k+', label: 'Students Served' },
-                            { val: '<100ms', label: 'Avg Response' }
-                        ].map((s, i) => (
-                            <div key={i} className="text-center">
-                                <div className="text-xl font-bold gradient-text">{s.val}</div>
-                                <div className="text-xs mt-0.5">{s.label}</div>
-                            </div>
-                        ))}
-                    </div>
-                </motion.div>
-
-                {/* Hero Mockup */}
+                {/* Hero App Mockup */}
                 <motion.div
-                    initial={{ opacity: 0, y: 40, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ delay: 0.3, duration: 1.2, ease: [0.4, 0, 0.2, 1] }}
-                    className="mt-20 w-full max-w-5xl relative"
+                    initial={{ opacity: 0, y: 40 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3, duration: 1 }}
+                    style={{ maxWidth: '960px', margin: '60px auto 0', padding: '0 24px', position: 'relative', zIndex: 1 }}
                 >
-                    {/* Glow behind mockup */}
-                    <div className="absolute -inset-4 bg-violet-600/15 blur-[60px] rounded-3xl" />
-                    <div className="relative glass-morphism rounded-3xl overflow-hidden border border-white/10">
-                        {/* Fake browser bar */}
-                        <div className="bg-white/[0.03] px-4 py-3 flex items-center gap-3 border-b border-white/5">
-                            <div className="flex gap-1.5">
-                                <div className="w-3 h-3 rounded-full bg-red-500/60" />
-                                <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
-                                <div className="w-3 h-3 rounded-full bg-green-500/60" />
+                    {/* Glow behind */}
+                    <div style={{ position: 'absolute', inset: '-20px', background: 'rgba(139,92,246,0.12)', borderRadius: '32px', filter: 'blur(50px)', zIndex: -1 }} />
+                    <div className="glass-morphism" style={{ borderRadius: '24px', overflow: 'hidden' }}>
+                        {/* Browser Bar */}
+                        <div style={{ background: 'rgba(255,255,255,0.025)', padding: '12px 20px', display: 'flex', alignItems: 'center', gap: '12px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                            <div style={{ display: 'flex', gap: '6px' }}>
+                                {['#ef4444', '#eab308', '#22c55e'].map((c, i) => <div key={i} style={{ width: '10px', height: '10px', borderRadius: '50%', background: c, opacity: 0.65 }} />)}
                             </div>
-                            <div className="flex-1 bg-white/5 rounded-lg py-1.5 px-4 text-xs text-gray-500 font-mono">
+                            <div style={{ flex: 1, background: 'rgba(255,255,255,0.05)', borderRadius: '8px', padding: '5px 14px', fontSize: '12px', color: '#6b7280', fontFamily: 'monospace' }}>
                                 localhost:5173/dashboard/chat
                             </div>
                         </div>
-                        {/* Mock chat interface */}
-                        <div className="grid grid-cols-3 h-80">
-                            {/* Sidebar preview */}
-                            <div className="border-r border-white/5 p-4 space-y-3 hidden md:block">
-                                <div className="flex items-center gap-2 mb-5">
-                                    <div className="w-7 h-7 rounded-lg icon-gradient flex items-center justify-center">
-                                        <BrainCircuit size={14} className="text-violet-400" />
+                        {/* Mockup body */}
+                        <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr', height: '340px' }}>
+                            {/* Mini sidebar */}
+                            <div style={{ borderRight: '1px solid rgba(255,255,255,0.06)', padding: '20px 14px' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px' }}>
+                                    <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'linear-gradient(135deg,#8b5cf6,#6d28d9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                        <BrainCircuit size={13} color="#fff" />
                                     </div>
-                                    <span className="text-xs font-bold gradient-text">XAI Support</span>
+                                    <span className="gradient-text" style={{ fontWeight: 800, fontSize: '12px' }}>XAI Support</span>
                                 </div>
                                 {['Dashboard', 'Chatbot', 'Analytics', 'Settings'].map((item, i) => (
-                                    <div key={i} className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs ${i === 1 ? 'sidebar-active text-violet-300' : 'text-gray-500'}`}>
-                                        <div className={`w-1.5 h-1.5 rounded-full ${i === 1 ? 'bg-violet-400' : 'bg-gray-700'}`} />
+                                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', borderRadius: '8px', marginBottom: '4px', fontSize: '11px', ...(i === 1 ? { background: 'rgba(139,92,246,0.15)', borderLeft: '2px solid #8b5cf6', color: '#c4b5fd', fontWeight: 700 } : { color: '#6b7280' }) }}>
+                                        <div style={{ width: '5px', height: '5px', borderRadius: '50%', background: i === 1 ? '#8b5cf6' : '#374151' }} />
                                         {item}
+                                        {i === 1 && <span style={{ marginLeft: 'auto', fontSize: '9px', background: 'rgba(139,92,246,0.25)', color: '#c4b5fd', padding: '1px 6px', borderRadius: '99px' }}>Live</span>}
                                     </div>
                                 ))}
                             </div>
-                            {/* Chat preview */}
-                            <div className="col-span-2 md:col-span-2 p-4 space-y-3 flex flex-col">
-                                <div className="flex items-start gap-2">
-                                    <div className="w-6 h-6 rounded-full bg-violet-600/30 flex-shrink-0 border border-violet-500/30 flex items-center justify-center">
-                                        <BrainCircuit size={10} className="text-violet-400" />
+                            {/* Mini chat */}
+                            <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '14px', overflow: 'hidden' }}>
+                                {/* bot msg */}
+                                <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                                    <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'rgba(139,92,246,0.2)', border: '1px solid rgba(139,92,246,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                        <BrainCircuit size={13} color="#a78bfa" />
                                     </div>
-                                    <div className="bubble-bot rounded-2xl rounded-tl-none px-4 py-2.5 text-xs max-w-[80%]">
-                                        Hello! I'm your AI Student Support assistant. How can I help you today? 👋
+                                    <div className="bubble-bot" style={{ borderRadius: '14px 14px 14px 0', padding: '10px 14px', fontSize: '12px', lineHeight: 1.5, maxWidth: '80%' }}>
+                                        Hello! 👋 I'm your AI Student Support assistant. How can I help you today?
                                     </div>
                                 </div>
-                                <div className="flex items-start gap-2 justify-end">
-                                    <div className="bubble-user rounded-2xl rounded-tr-none px-4 py-2.5 text-xs">
+                                {/* user msg */}
+                                <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', justifyContent: 'flex-end' }}>
+                                    <div className="bubble-user" style={{ borderRadius: '14px 14px 0 14px', padding: '10px 14px', fontSize: '12px' }}>
                                         What are the exam schedule dates?
                                     </div>
-                                </div>
-                                <div className="flex items-start gap-2">
-                                    <div className="w-6 h-6 rounded-full bg-violet-600/30 flex-shrink-0 border border-violet-500/30 flex items-center justify-center">
-                                        <BrainCircuit size={10} className="text-violet-400" />
+                                    <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'linear-gradient(135deg,#8b5cf6,#6d28d9)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                        <span style={{ fontSize: '10px', color: '#fff', fontWeight: 700 }}>JD</span>
                                     </div>
-                                    <div className="bubble-bot rounded-2xl rounded-tl-none px-4 py-2.5 text-xs max-w-[80%]">
-                                        Exams begin on <span className="text-violet-300 font-semibold">April 15th, 2026</span>. The schedule has been posted on the student portal...
-                                        <div className="flex gap-1 mt-2">
-                                            <span className="px-2 py-0.5 bg-violet-500/10 text-violet-300 rounded-full text-[10px] border border-violet-500/20">Confidence: 96%</span>
+                                </div>
+                                {/* bot reply */}
+                                <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                                    <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'rgba(139,92,246,0.2)', border: '1px solid rgba(139,92,246,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                        <BrainCircuit size={13} color="#a78bfa" />
+                                    </div>
+                                    <div className="bubble-bot" style={{ borderRadius: '14px 14px 14px 0', padding: '10px 14px', fontSize: '12px', lineHeight: 1.5, maxWidth: '80%' }}>
+                                        Exams begin on <span style={{ color: '#c4b5fd', fontWeight: 700 }}>April 15th, 2026</span>. The full schedule is posted on the student portal.
+                                        <div style={{ marginTop: '8px' }}>
+                                            <span style={{ fontSize: '10px', background: 'rgba(139,92,246,0.15)', color: '#c4b5fd', padding: '2px 8px', borderRadius: '99px', border: '1px solid rgba(139,92,246,0.2)' }}>⚡ Confidence: 96%</span>
                                         </div>
                                     </div>
                                 </div>
-                                {/* Loading dots */}
-                                <div className="flex gap-1 mt-auto ml-8">
-                                    {[0, 0.2, 0.4].map((d, i) => (
-                                        <div key={i} className="w-2 h-2 rounded-full bg-violet-400 typing-dot" style={{ animationDelay: `${d}s` }} />
-                                    ))}
+                                {/* typing */}
+                                <div style={{ display: 'flex', gap: '4px', alignItems: 'center', paddingLeft: '38px' }}>
+                                    {[0, 0.2, 0.4].map((d, i) => <div key={i} className="typing-dot" style={{ width: '7px', height: '7px', background: 'rgba(139,92,246,0.6)', animationDelay: `${d}s` }} />)}
                                 </div>
                             </div>
                         </div>
@@ -266,98 +187,78 @@ const Landing = () => {
                 </motion.div>
             </section>
 
-            {/* ─── FEATURES SECTION ─── */}
-            <section id="features" className="py-28 px-6 max-w-7xl mx-auto">
-                <div className="text-center mb-16 space-y-4">
-                    <motion.span
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 text-violet-400 text-sm font-semibold uppercase tracking-widest"
-                    >
-                        <Sparkles size={14} /> Capabilities
-                    </motion.span>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="text-4xl md:text-5xl font-black"
-                    >
-                        Built for Academic <span className="gradient-text">Intelligence</span>
-                    </motion.h2>
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2 }}
-                        className="text-gray-400 max-w-xl mx-auto text-lg"
-                    >
-                        More than automated responses — a transparent, trustworthy AI companion for every student.
-                    </motion.p>
-                </div>
+            {/* ── FEATURES ── */}
+            <section id="features" style={{ padding: '100px 24px', position: 'relative', zIndex: 1 }}>
+                <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+                    <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+                        <div style={{ color: '#a78bfa', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '3px', marginBottom: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                            <Sparkles size={12} /> Capabilities
+                        </div>
+                        <h2 style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 900, color: '#fff', margin: '0 0 16px', letterSpacing: '-0.5px' }}>
+                            Built for Academic <span className="gradient-text">Intelligence</span>
+                        </h2>
+                        <p style={{ color: '#9ca3af', fontSize: '16px', maxWidth: '500px', margin: '0 auto', lineHeight: 1.65 }}>
+                            More than automated responses — a transparent, trustworthy AI companion.
+                        </p>
+                    </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {features.map((f, i) => (
-                        <motion.div
-                            key={i}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.08, duration: 0.6 }}
-                            className="feature-card p-8 rounded-2xl cursor-pointer group"
-                        >
-                            <div
-                                className={`w-12 h-12 rounded-xl bg-gradient-to-br ${f.color} flex items-center justify-center mb-6 text-white shadow-lg group-hover:scale-110 transition-transform duration-300`}
-                                style={{ boxShadow: `0 8px 24px ${f.glow}` }}
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+                        {features.map((f, i) => (
+                            <motion.div
+                                key={i}
+                                initial={{ opacity: 0, y: 24 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: i * 0.07, duration: 0.5 }}
+                                className="feature-card"
+                                style={{ padding: '32px', borderRadius: '20px', cursor: 'default' }}
                             >
-                                {f.icon}
-                            </div>
-                            <h3 className="text-xl font-bold mb-3 group-hover:text-violet-300 transition-colors">{f.title}</h3>
-                            <p className="text-gray-400 leading-relaxed text-sm">{f.desc}</p>
-                        </motion.div>
-                    ))}
+                                <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: `linear-gradient(135deg, ${f.color.replace('from-', '').replace('to-', '')})`, backgroundImage: `linear-gradient(135deg, ${f.glow}cc, ${f.glow}66)`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', marginBottom: '20px', boxShadow: `0 8px 20px ${f.glow}55`, transition: 'transform 0.25s' }}
+                                    onMouseOver={e => e.currentTarget.style.transform = 'scale(1.12)'}
+                                    onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'}
+                                >
+                                    {f.icon}
+                                </div>
+                                <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#f1f0f7', margin: '0 0 10px' }}>{f.title}</h3>
+                                <p style={{ color: '#6b7280', fontSize: '14px', lineHeight: 1.65, margin: 0 }}>{f.desc}</p>
+                            </motion.div>
+                        ))}
+                    </div>
                 </div>
             </section>
 
-            {/* ─── HOW IT WORKS ─── */}
-            <section id="how-it-works" className="py-28 px-6 relative">
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-violet-900/5 to-transparent pointer-events-none" />
-                <div className="max-w-7xl mx-auto">
-                    <div className="text-center mb-16">
-                        <div className="inline-flex items-center gap-2 text-violet-400 text-sm font-semibold uppercase tracking-widest mb-4">
-                            <Activity size={14} /> Process
-                        </div>
-                        <h2 className="text-4xl md:text-5xl font-black mb-4">
-                            How <span className="gradient-text">XAI</span> Works
-                        </h2>
-                        <p className="text-gray-400 text-lg">The transparent flow from question to insight.</p>
+            {/* ── HOW IT WORKS ── */}
+            <section id="how-it-works" style={{ padding: '100px 24px', position: 'relative', zIndex: 1, background: 'rgba(139,92,246,0.03)', borderTop: '1px solid rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                <div style={{ maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
+                    <div style={{ color: '#a78bfa', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '3px', marginBottom: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                        <Activity size={12} /> Process
                     </div>
+                    <h2 style={{ fontSize: 'clamp(30px, 4vw, 44px)', fontWeight: 900, color: '#fff', margin: '0 0 14px', letterSpacing: '-0.5px' }}>
+                        How <span className="gradient-text">XAI</span> Works
+                    </h2>
+                    <p style={{ color: '#9ca3af', fontSize: '15px', marginBottom: '60px' }}>The transparent flow from question to insight.</p>
 
-                    <div className="flex flex-col md:flex-row items-center justify-center gap-0">
-                        {steps.map((step, i) => (
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0, flexWrap: 'wrap', rowGap: '32px' }}>
+                        {steps.map((s, i) => (
                             <React.Fragment key={i}>
                                 <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={{ opacity: 0, y: 18 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
-                                    transition={{ delay: i * 0.15 }}
-                                    className="flex flex-col items-center text-center space-y-4 w-full max-w-[200px] relative"
+                                    transition={{ delay: i * 0.12 }}
+                                    style={{ textAlign: 'center', width: '180px' }}
                                 >
-                                    <div className="relative">
-                                        <div className="w-20 h-20 rounded-2xl icon-gradient flex items-center justify-center text-violet-300 shadow-lg shadow-violet-500/20 border border-violet-500/20">
-                                            {step.icon}
-                                        </div>
-                                        <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shadow-lg">
-                                            {i + 1}
-                                        </span>
+                                    <div style={{ position: 'relative', width: '72px', height: '72px', borderRadius: '18px', background: 'linear-gradient(135deg, rgba(139,92,246,0.18), rgba(99,102,241,0.1))', border: '1px solid rgba(139,92,246,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c4b5fd', margin: '0 auto 16px', boxShadow: '0 8px 24px rgba(139,92,246,0.18)' }}>
+                                        {s.icon}
+                                        <span style={{ position: 'absolute', top: '-8px', right: '-8px', width: '20px', height: '20px', borderRadius: '50%', background: 'linear-gradient(135deg,#8b5cf6,#6366f1)', color: '#fff', fontSize: '9px', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
                                     </div>
-                                    <h4 className="text-lg font-bold">{step.name}</h4>
-                                    <p className="text-gray-500 text-sm leading-relaxed">{step.detail}</p>
+                                    <h4 style={{ fontSize: '14px', fontWeight: 700, color: '#f1f0f7', margin: '0 0 6px' }}>{s.name}</h4>
+                                    <p style={{ color: '#6b7280', fontSize: '12px', margin: 0, lineHeight: 1.5 }}>{s.detail}</p>
                                 </motion.div>
                                 {i < 3 && (
-                                    <div className="hidden md:flex items-center mx-2 text-gray-700">
-                                        <div className="w-16 h-px bg-gradient-to-r from-violet-500/30 to-indigo-500/30" />
-                                        <ChevronRight size={16} className="text-violet-600 -ml-1" />
+                                    <div style={{ width: '60px', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.4, flexShrink: 0 }}>
+                                        <div style={{ height: '1px', width: '40px', background: 'linear-gradient(90deg,#8b5cf6,#6366f1)' }} />
+                                        <ChevronRight size={14} color="#8b5cf6" style={{ marginLeft: '-4px' }} />
                                     </div>
                                 )}
                             </React.Fragment>
@@ -366,72 +267,69 @@ const Landing = () => {
                 </div>
             </section>
 
-            {/* ─── CTA SECTION ─── */}
-            <section className="py-24 px-6">
-                <div className="max-w-4xl mx-auto text-center">
+            {/* ── CTA ── */}
+            <section style={{ padding: '100px 24px', position: 'relative', zIndex: 1 }}>
+                <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="glass-morphism rounded-3xl p-16 relative overflow-hidden border-gradient"
+                        className="glass-morphism"
+                        style={{ padding: '72px 40px', borderRadius: '28px', position: 'relative', overflow: 'hidden' }}
                     >
-                        <div className="absolute inset-0 bg-gradient-to-br from-violet-600/10 to-indigo-600/5 pointer-events-none" />
-                        <div className="relative z-10 space-y-6">
-                            <h2 className="text-4xl md:text-5xl font-black">
-                                Ready to Experience <br />
-                                <span className="gradient-text">Transparent AI?</span>
+                        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(139,92,246,0.08), rgba(99,102,241,0.05))', pointerEvents: 'none' }} />
+                        <div style={{ position: 'relative', zIndex: 1 }}>
+                            <h2 style={{ fontSize: 'clamp(28px,4vw,42px)', fontWeight: 900, color: '#fff', margin: '0 0 16px', letterSpacing: '-0.5px' }}>
+                                Ready to Experience<br /><span className="gradient-text">Transparent AI?</span>
                             </h2>
-                            <p className="text-gray-400 text-lg max-w-xl mx-auto">
+                            <p style={{ color: '#9ca3af', fontSize: '16px', margin: '0 0 36px', lineHeight: 1.65 }}>
                                 Join thousands of students getting intelligent, explainable support every day.
                             </p>
-                            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                                <Link to="/login" className="btn-primary px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2 shadow-2xl shadow-violet-500/30">
-                                    Get Started Free <ArrowRight size={20} />
-                                </Link>
-                            </div>
+                            <Link to="/login" className="btn-primary" style={{ padding: '16px 36px', borderRadius: '14px', fontWeight: 700, fontSize: '16px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px', boxShadow: '0 0 40px rgba(139,92,246,0.4)' }}>
+                                Get Started Free <ArrowRight size={19} />
+                            </Link>
                         </div>
                     </motion.div>
                 </div>
             </section>
 
-            {/* ─── FOOTER ─── */}
-            <footer className="py-16 px-6 border-t border-white/[0.06]">
-                <div className="max-w-7xl mx-auto">
-                    <div className="flex flex-col md:flex-row justify-between items-start gap-10">
-                        <div className="space-y-4">
-                            <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-xl icon-gradient flex items-center justify-center">
-                                    <BrainCircuit className="text-violet-400" size={20} />
+            {/* ── FOOTER ── */}
+            <footer style={{ borderTop: '1px solid rgba(255,255,255,0.06)', padding: '60px 24px 40px', position: 'relative', zIndex: 1 }}>
+                <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '40px', marginBottom: '48px' }}>
+                        <div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+                                <div style={{ width: '34px', height: '34px', borderRadius: '10px', background: 'linear-gradient(135deg,#8b5cf6,#6d28d9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                    <BrainCircuit size={17} color="#fff" />
                                 </div>
-                                <span className="font-bold text-lg"><span className="gradient-text">XAI</span> Support</span>
+                                <span style={{ fontWeight: 800, fontSize: '17px' }}><span className="gradient-text">XAI</span> <span style={{ color: '#fff' }}>Support</span></span>
                             </div>
-                            <p className="text-gray-500 max-w-xs leading-relaxed text-sm">
+                            <p style={{ color: '#6b7280', fontSize: '13px', lineHeight: 1.7, maxWidth: '240px', margin: 0 }}>
                                 Building trust between students and artificial intelligence through radical transparency.
                             </p>
                         </div>
-                        <div className="flex gap-16">
-                            <div className="space-y-4">
-                                <h5 className="font-bold text-sm text-gray-300 uppercase tracking-widest">Project</h5>
-                                <ul className="text-gray-500 space-y-2.5 text-sm">
+                        <div style={{ display: 'flex', gap: '60px', flexWrap: 'wrap' }}>
+                            <div>
+                                <h5 style={{ color: '#d1d5db', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', margin: '0 0 16px' }}>Project</h5>
+                                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
                                     {['Documentation', 'Tech Stack', 'API Reference'].map(l => (
-                                        <li key={l}><a href="#" className="hover:text-violet-400 transition-colors">{l}</a></li>
+                                        <li key={l}><a href="#" style={{ color: '#6b7280', textDecoration: 'none', fontSize: '14px' }} onMouseOver={e => e.currentTarget.style.color = '#a78bfa'} onMouseOut={e => e.currentTarget.style.color = '#6b7280'}>{l}</a></li>
                                     ))}
                                 </ul>
                             </div>
-                            <div className="space-y-4">
-                                <h5 className="font-bold text-sm text-gray-300 uppercase tracking-widest">Contact</h5>
-                                <div className="flex gap-4">
-                                    <a href="#" className="w-9 h-9 rounded-lg glass hover:bg-violet-500/20 flex items-center justify-center text-gray-500 hover:text-violet-400 transition-all">
-                                        <Github size={18} />
-                                    </a>
-                                    <a href="#" className="w-9 h-9 rounded-lg glass hover:bg-violet-500/20 flex items-center justify-center text-gray-500 hover:text-violet-400 transition-all">
-                                        <MessageSquare size={18} />
-                                    </a>
+                            <div>
+                                <h5 style={{ color: '#d1d5db', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', margin: '0 0 16px' }}>Connect</h5>
+                                <div style={{ display: 'flex', gap: '10px' }}>
+                                    {[<Github size={17} />, <MessageSquare size={17} />].map((icon, i) => (
+                                        <a key={i} href="#" style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.09)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6b7280', textDecoration: 'none' }} onMouseOver={e => { e.currentTarget.style.background = 'rgba(139,92,246,0.18)'; e.currentTarget.style.color = '#a78bfa'; }} onMouseOut={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; e.currentTarget.style.color = '#6b7280'; }}>
+                                            {icon}
+                                        </a>
+                                    ))}
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div className="mt-12 pt-8 border-t border-white/[0.04] text-center text-gray-600 text-xs">
+                    <div style={{ borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '24px', textAlign: 'center', color: '#4b5563', fontSize: '12px' }}>
                         © 2026 Explainable AI Student Support Project. All rights reserved.
                     </div>
                 </div>

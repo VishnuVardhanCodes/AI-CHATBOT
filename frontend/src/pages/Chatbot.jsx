@@ -1,70 +1,58 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, User, Bot, ThumbsUp, ThumbsDown, BrainCircuit, Sparkles, Mic } from 'lucide-react';
-import XaiPanel from '../components/XaiPanel';
+import { Send, BrainCircuit, Mic, X, Sparkles } from 'lucide-react';
 import axios from 'axios';
+import XaiPanel from '../components/XaiPanel';
+
+const initialMessages = [
+    {
+        sender: 'bot',
+        text: "Hello! 👋 I'm your AI Student Support assistant. How can I help you today?",
+        prediction: null
+    }
+];
+
+const quickPrompts = [
+    "What are the exam dates?",
+    "How do I apply for admission?",
+    "What are the fee payment options?",
+    "Contact the academic office"
+];
 
 const Chatbot = () => {
-    const [messages, setMessages] = useState([
-        {
-            role: 'bot',
-            content: 'Hello! 👋 I am your AI Student Support assistant, powered by Explainable AI. I can answer questions about exams, admissions, fees, and more — with full transparency on my reasoning. How can I help you today?',
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            prediction: null
-        }
-    ]);
-
+    const [messages, setMessages] = useState(initialMessages);
     const [input, setInput] = useState('');
     const [loading, setLoading] = useState(false);
     const [selectedPrediction, setSelectedPrediction] = useState(null);
-    const chatEndRef = useRef(null);
-
-    const scrollToBottom = () => {
-        chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    };
+    const [xaiOpen, setXaiOpen] = useState(false);
+    const messagesEndRef = useRef(null);
 
     useEffect(() => {
-        scrollToBottom();
-    }, [messages]);
+        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, [messages, loading]);
 
-    const handleSend = async (e) => {
-        e.preventDefault();
-        if (!input.trim() || loading) return;
+    const handleSend = async (e, overrideInput) => {
+        if (e) e.preventDefault();
+        const text = overrideInput ?? input;
+        if (!text.trim() || loading) return;
 
-        const userMsg = {
-            role: 'user',
-            content: input,
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        };
-
+        const userMsg = { sender: 'user', text };
         setMessages(prev => [...prev, userMsg]);
         setInput('');
         setLoading(true);
 
         try {
-            const response = await axios.post('http://localhost:8000/chat/query', {
-                role: "student",
-                content: input
-            });
-
-            const data = response.data;
-
-            const botMsg = {
-                role: 'bot',
-                content: data.answer,
-                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                prediction: data.explanation
-            };
-
-            setMessages(prev => [...prev, botMsg]);
-            setSelectedPrediction(data.explanation);
-
-        } catch (error) {
-            console.error('Chat error:', error);
+            const res = await axios.post('http://localhost:8000/chat/', { message: text });
+            const data = res.data;
             setMessages(prev => [...prev, {
-                role: 'bot',
-                content: 'Sorry, I encountered an issue connecting to the AI engine. Please try again in a moment.',
-                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                sender: 'bot',
+                text: data.response,
+                prediction: data.prediction
+            }]);
+        } catch {
+            setMessages(prev => [...prev, {
+                sender: 'bot',
+                text: "I'm having trouble connecting to the server. Please try again.",
                 prediction: null
             }]);
         } finally {
@@ -72,181 +60,169 @@ const Chatbot = () => {
         }
     };
 
-    const quickPrompts = [
-        'Exam schedule?',
-        'Fee structure',
-        'Admission process',
-        'Library hours'
-    ];
+    const showXai = (prediction) => {
+        setSelectedPrediction(prediction);
+        setXaiOpen(true);
+    };
 
     return (
-        <div className="flex h-[calc(100vh-130px)] gap-5 overflow-hidden">
-            {/* ─── Chat Area ─── */}
-            <div className="flex-1 flex flex-col rounded-3xl overflow-hidden border border-white/[0.07] relative"
-                style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0.015) 100%)' }}>
+        <div style={{ display: 'flex', height: 'calc(100vh - 128px)', gap: '20px' }}>
+
+            {/* ── CHAT AREA ── */}
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', borderRadius: '24px', overflow: 'hidden', background: 'linear-gradient(160deg, rgba(15,12,30,0.95) 0%, rgba(6,6,8,0.99) 100%)', border: '1px solid rgba(255,255,255,0.07)' }}>
 
                 {/* Chat Header */}
-                <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.06]"
-                    style={{ background: 'rgba(255,255,255,0.02)' }}>
-                    <div className="flex items-center gap-3">
-                        <div className="relative">
-                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-violet-500/30">
-                                <BrainCircuit size={18} className="text-white" />
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)', background: 'rgba(255,255,255,0.02)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                        <div style={{ position: 'relative' }}>
+                            <div style={{ width: '42px', height: '42px', borderRadius: '13px', background: 'linear-gradient(135deg,#8b5cf6,#6d28d9)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 14px rgba(139,92,246,0.4)' }}>
+                                <BrainCircuit size={20} color="#fff" />
                             </div>
-                            <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-green-400 border-2 border-[#050507]" />
+                            <div style={{ position: 'absolute', bottom: '2px', right: '2px', width: '8px', height: '8px', borderRadius: '50%', background: '#10b981', border: '2px solid #060608', boxShadow: '0 0 6px #10b981' }} />
                         </div>
                         <div>
-                            <p className="font-bold text-sm text-white">XAI Assistant</p>
-                            <p className="text-[10px] text-green-400 font-medium flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse inline-block" />
-                                Online · Explainability Active
-                            </p>
+                            <div style={{ fontWeight: 700, fontSize: '15px', color: '#f1f0f7' }}>XAI Assistant</div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11px', color: '#10b981' }}>
+                                <div style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#10b981', boxShadow: '0 0 5px #10b981', animation: 'pulse 2s infinite' }} />
+                                Online · XAI Powered
+                            </div>
                         </div>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-gray-500 px-3 py-1.5 rounded-full glass border border-violet-500/20">
-                        <Sparkles size={12} className="text-violet-400" />
-                        <span className="text-violet-300 font-medium">XAI Powered</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 12px', borderRadius: '99px', background: 'rgba(139,92,246,0.1)', border: '1px solid rgba(139,92,246,0.2)', fontSize: '11px', color: '#c4b5fd', fontWeight: 600 }}>
+                        <Sparkles size={10} /> Explainability Active
                     </div>
                 </div>
 
-                {/* Chat Messages */}
-                <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-hide">
-                    <AnimatePresence>
-                        {messages.map((m, i) => (
+                {/* Messages */}
+                <div style={{ flex: 1, overflowY: 'auto', padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px', scrollbarWidth: 'thin', scrollbarColor: 'rgba(139,92,246,0.3) transparent' }}>
+
+                    {/* Quick prompts */}
+                    {messages.length <= 1 && (
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingBottom: '8px' }}>
+                            {quickPrompts.map((q, i) => (
+                                <button key={i} onClick={() => handleSend(null, q)} style={{ padding: '8px 16px', borderRadius: '99px', background: 'rgba(139,92,246,0.1)', border: '1px solid rgba(139,92,246,0.22)', color: '#c4b5fd', fontSize: '12px', fontWeight: 600, cursor: 'pointer', textAlign: 'left' }}>
+                                    {q}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+
+                    <AnimatePresence initial={false}>
+                        {messages.map((msg, i) => (
                             <motion.div
                                 key={i}
-                                initial={{ opacity: 0, y: 16, scale: 0.97 }}
-                                animate={{ opacity: 1, y: 0, scale: 1 }}
-                                transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-                                className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                                initial={{ opacity: 0, y: 12 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.3 }}
+                                style={{ display: 'flex', flexDirection: msg.sender === 'user' ? 'row-reverse' : 'row', alignItems: 'flex-start', gap: '12px' }}
                             >
-                                <div className={`max-w-[80%] flex gap-3 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
-                                    {/* Avatar */}
-                                    <div className={`w-9 h-9 rounded-xl shrink-0 flex items-center justify-center text-white ${m.role === 'user'
-                                            ? 'bg-gradient-to-br from-violet-600 to-indigo-700 shadow-lg shadow-violet-500/30'
-                                            : 'bg-white/[0.07] border border-white/10'
-                                        }`}>
-                                        {m.role === 'user'
-                                            ? <User size={16} />
-                                            : <BrainCircuit size={16} className="text-violet-400" />
-                                        }
-                                    </div>
+                                {/* Avatar */}
+                                <div style={{ width: '36px', height: '36px', borderRadius: '11px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 800, color: '#fff', ...(msg.sender === 'user' ? { background: 'linear-gradient(135deg,#8b5cf6,#6d28d9)' } : { background: 'rgba(139,92,246,0.18)', border: '1px solid rgba(139,92,246,0.28)' }) }}>
+                                    {msg.sender === 'user' ? 'JD' : <BrainCircuit size={16} color="#a78bfa" />}
+                                </div>
 
-                                    <div className="space-y-1.5">
-                                        {/* Bubble */}
-                                        <div
-                                            onClick={() => m.prediction && setSelectedPrediction(m.prediction)}
-                                            className={`p-4 rounded-2xl text-sm leading-relaxed transition-all duration-300 ${m.role === 'user'
-                                                    ? 'bubble-user rounded-tr-none cursor-default'
-                                                    : `bubble-bot rounded-tl-none ${m.prediction ? 'cursor-pointer hover:border-violet-500/30' : 'cursor-default'}`
-                                                }`}
+                                {/* Bubble */}
+                                <div style={{ maxWidth: '72%', position: 'relative' }}>
+                                    <div
+                                        className={msg.sender === 'user' ? 'bubble-user' : 'bubble-bot'}
+                                        style={{ padding: '13px 18px', borderRadius: msg.sender === 'user' ? '18px 18px 0 18px' : '18px 18px 18px 0', fontSize: '14px', lineHeight: 1.65 }}
+                                    >
+                                        {msg.text}
+                                    </div>
+                                    {/* XAI badge on bot messages */}
+                                    {msg.sender === 'bot' && msg.prediction && (
+                                        <button
+                                            onClick={() => showXai(msg.prediction)}
+                                            style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '5px', padding: '4px 12px', borderRadius: '99px', background: 'rgba(139,92,246,0.12)', border: '1px solid rgba(139,92,246,0.25)', color: '#c4b5fd', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}
                                         >
-                                            {m.content}
-                                            {/* XAI badge on bot messages with prediction */}
-                                            {m.role === 'bot' && m.prediction && (
-                                                <div className="mt-2.5 pt-2.5 border-t border-white/10 flex items-center gap-2">
-                                                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/20 font-medium flex items-center gap-1">
-                                                        <BrainCircuit size={10} />
-                                                        Click to see reasoning
-                                                    </span>
-                                                </div>
-                                            )}
-                                        </div>
-
-                                        {/* Meta row */}
-                                        <div className={`flex items-center gap-3 text-[10px] text-gray-600 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                                            <span>{m.timestamp}</span>
-                                            {m.role === 'bot' && m.prediction && (
-                                                <div className="flex gap-2">
-                                                    <button className="hover:text-green-400 text-gray-600 transition-colors">
-                                                        <ThumbsUp size={11} />
-                                                    </button>
-                                                    <button className="hover:text-red-400 text-gray-600 transition-colors">
-                                                        <ThumbsDown size={11} />
-                                                    </button>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
+                                            <Sparkles size={10} /> {(msg.prediction.confidence_score * 100).toFixed(0)}% Confidence · View XAI
+                                        </button>
+                                    )}
                                 </div>
                             </motion.div>
                         ))}
                     </AnimatePresence>
 
-                    {/* Typing Indicator */}
+                    {/* Typing indicator */}
                     {loading && (
-                        <motion.div
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="flex justify-start"
-                        >
-                            <div className="flex gap-3">
-                                <div className="w-9 h-9 rounded-xl bg-white/[0.07] border border-white/10 flex items-center justify-center">
-                                    <BrainCircuit size={16} className="text-violet-400" />
-                                </div>
-                                <div className="bubble-bot rounded-2xl rounded-tl-none px-5 py-4 flex gap-1.5 items-center">
-                                    <div className="w-2 h-2 bg-violet-400/60 rounded-full typing-dot" />
-                                    <div className="w-2 h-2 bg-violet-400/60 rounded-full typing-dot" style={{ animationDelay: '0.2s' }} />
-                                    <div className="w-2 h-2 bg-violet-400/60 rounded-full typing-dot" style={{ animationDelay: '0.4s' }} />
-                                </div>
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                            <div style={{ width: '36px', height: '36px', borderRadius: '11px', background: 'rgba(139,92,246,0.18)', border: '1px solid rgba(139,92,246,0.28)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                <BrainCircuit size={16} color="#a78bfa" />
+                            </div>
+                            <div className="bubble-bot" style={{ padding: '14px 20px', borderRadius: '18px 18px 18px 0', display: 'flex', gap: '5px', alignItems: 'center' }}>
+                                {[0, 0.2, 0.4].map((d, i) => <div key={i} className="typing-dot" style={{ width: '8px', height: '8px', background: 'rgba(139,92,246,0.7)', borderRadius: '50%', animationDelay: `${d}s` }} />)}
                             </div>
                         </motion.div>
                     )}
-
-                    <div ref={chatEndRef} />
+                    <div ref={messagesEndRef} />
                 </div>
 
-                {/* Quick Prompts */}
-                {messages.length === 1 && !loading && (
-                    <div className="px-6 pb-3 flex gap-2 flex-wrap">
-                        {quickPrompts.map((q, i) => (
-                            <button
-                                key={i}
-                                onClick={() => setInput(q)}
-                                className="text-xs px-3.5 py-2 rounded-xl glass border border-violet-500/20 text-violet-300 hover:bg-violet-500/15 hover:border-violet-500/40 transition-all"
-                            >
-                                {q}
-                            </button>
-                        ))}
-                    </div>
-                )}
-
-                {/* ─── Input Area ─── */}
-                <div className="px-6 py-5 border-t border-white/[0.06]"
-                    style={{ background: 'rgba(255,255,255,0.02)' }}>
-                    <form onSubmit={handleSend} className="relative flex items-center gap-3">
-                        <div className="flex-1 relative">
-                            <input
-                                value={input}
-                                onChange={(e) => setInput(e.target.value)}
-                                placeholder="Ask about exams, fees, admissions..."
-                                className="w-full bg-white/[0.05] border border-white/[0.08] rounded-2xl py-4 pl-5 pr-14
-                                           focus:outline-none input-glow focus:bg-white/[0.07]
-                                           transition-all duration-300 text-sm placeholder:text-gray-600"
-                            />
-                            <button
-                                type="button"
-                                className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl glass border border-white/10 flex items-center justify-center text-gray-500 hover:text-violet-400 hover:border-violet-500/30 transition-all"
-                            >
-                                <Mic size={16} />
-                            </button>
-                        </div>
+                {/* Input Bar */}
+                <div style={{ padding: '16px 20px', borderTop: '1px solid rgba(255,255,255,0.06)', background: 'rgba(255,255,255,0.01)' }}>
+                    <form onSubmit={handleSend} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        {/* Mic button */}
+                        <button type="button" title="Voice input" style={{ width: '44px', height: '44px', borderRadius: '13px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#6b7280', flexShrink: 0 }}>
+                            <Mic size={17} />
+                        </button>
+                        {/* Text input */}
+                        <input
+                            value={input}
+                            onChange={e => setInput(e.target.value)}
+                            placeholder="Ask anything about exams, admissions, fees…"
+                            className="input-glow"
+                            style={{ flex: 1, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '13px 20px', color: '#f1f0f7', fontSize: '14px', outline: 'none' }}
+                        />
+                        {/* Send button */}
                         <button
                             type="submit"
                             disabled={loading || !input.trim()}
-                            className="btn-primary w-12 h-12 rounded-2xl flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0 shadow-lg shadow-violet-500/30"
+                            className="btn-primary"
+                            style={{ width: '44px', height: '44px', borderRadius: '13px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: (loading || !input.trim()) ? 'not-allowed' : 'pointer', flexShrink: 0, opacity: (loading || !input.trim()) ? 0.5 : 1 }}
                         >
-                            <Send size={18} />
+                            <Send size={17} />
                         </button>
                     </form>
                 </div>
             </div>
 
-            {/* ─── XAI Panel ─── */}
-            <div className="w-80 flex-shrink-0 rounded-3xl overflow-hidden border border-white/[0.07] hidden xl:block"
-                style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0.015) 100%)' }}>
-                <XaiPanel prediction={selectedPrediction} />
+            {/* ── XAI PANEL (desktop) ── */}
+            <div style={{ width: '300px', borderRadius: '24px', border: '1px solid rgba(255,255,255,0.07)', background: 'linear-gradient(160deg, rgba(15,12,30,0.92) 0%, rgba(6,6,8,0.98) 100%)', overflow: 'hidden', display: 'flex', flexDirection: 'column', flexShrink: 0 }}
+                className="xai-panel-desktop">
+                <style>{`@media (max-width: 1023px) { .xai-panel-desktop { display: none !important; } }`}</style>
+                <div style={{ padding: '18px 20px', borderBottom: '1px solid rgba(255,255,255,0.06)', background: 'rgba(255,255,255,0.02)' }}>
+                    <h3 style={{ fontSize: '13px', fontWeight: 700, color: '#f1f0f7', margin: 0 }}>AI Reasoning</h3>
+                    <p style={{ fontSize: '11px', color: '#6b7280', margin: '4px 0 0' }}>Click "View XAI" on any response</p>
+                </div>
+                <div style={{ flex: 1, overflow: 'hidden' }}>
+                    <XaiPanel prediction={selectedPrediction} />
+                </div>
             </div>
+
+            {/* ── XAI PANEL MOBILE OVERLAY ── */}
+            <AnimatePresence>
+                {xaiOpen && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
+                        onClick={() => setXaiOpen(false)}
+                    >
+                        <motion.div
+                            initial={{ y: '100%' }}
+                            animate={{ y: 0 }}
+                            exit={{ y: '100%' }}
+                            onClick={e => e.stopPropagation()}
+                            style={{ width: '100%', maxWidth: '480px', maxHeight: '70vh', background: '#0a0812', borderRadius: '24px 24px 0 0', border: '1px solid rgba(255,255,255,0.1)', overflow: 'hidden', position: 'relative' }}
+                        >
+                            <button onClick={() => setXaiOpen(false)} style={{ position: 'absolute', top: '14px', right: '14px', width: '30px', height: '30px', borderRadius: '99px', background: 'rgba(255,255,255,0.06)', border: 'none', cursor: 'pointer', color: '#9ca3af', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                <X size={14} />
+                            </button>
+                            <XaiPanel prediction={selectedPrediction} />
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </div>
     );
 };
