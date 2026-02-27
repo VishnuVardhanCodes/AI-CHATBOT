@@ -26,3 +26,5 @@ class ExplanationSchema(BaseModel):
     keywords_detected: List[str]
     data_source: str
     similar_questions: List[str]
+    lime_explanation: Optional[List[dict]] = []
+    shap_explanation: Optional[List[dict]] = []

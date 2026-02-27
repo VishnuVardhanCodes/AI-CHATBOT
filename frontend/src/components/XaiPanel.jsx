@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Info, Target, Cpu, Hash, AlertTriangle,
-    Layers, Sparkles, CheckCircle2
+    Layers, Sparkles, CheckCircle2, BrainCircuit
 } from 'lucide-react';
 
 const XaiPanel = ({ prediction }) => {
@@ -25,7 +25,15 @@ const XaiPanel = ({ prediction }) => {
         );
     }
 
-    const { detected_intent: intent, confidence_score: confidence, keywords_detected: keywords = [], reasoning, data_source: dataSource } = prediction;
+    const {
+        detected_intent: intent,
+        confidence_score: confidence,
+        keywords_detected: keywords = [],
+        reasoning,
+        data_source: dataSource,
+        lime_explanation = [],
+        shap_explanation = []
+    } = prediction;
     const isLow = confidence < 0.6;
     const isHigh = confidence >= 0.85;
     const confidenceColor = isHigh ? '#34d399' : isLow ? '#fb923c' : '#a78bfa';
@@ -115,6 +123,54 @@ const XaiPanel = ({ prediction }) => {
                                     >
                                         {k}
                                     </motion.span>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* LIME Attribution */}
+                    {lime_explanation.length > 0 && (
+                        <div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
+                                <Sparkles size={11} color="#e879f9" />
+                                <span style={{ fontSize: '10px', fontWeight: 700, color: '#6b7280', textTransform: 'uppercase', letterSpacing: '2px' }}>Local (LIME)</span>
+                            </div>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                                {lime_explanation.map((item, idx) => (
+                                    <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                        <span style={{ fontSize: '11px', color: '#9ca3af', width: '60px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.word}</span>
+                                        <div style={{ flex: 1, height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '99px', overflow: 'hidden' }}>
+                                            <motion.div
+                                                initial={{ width: 0 }}
+                                                animate={{ width: `${Math.min(Math.abs(item.weight) * 300, 100)}%` }}
+                                                style={{ height: '100%', borderRadius: '99px', background: item.weight > 0 ? '#10b981' : '#ef4444' }}
+                                            />
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* SHAP Impact */}
+                    {shap_explanation.length > 0 && (
+                        <div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
+                                <BrainCircuit size={11} color="#38bdf8" />
+                                <span style={{ fontSize: '10px', fontWeight: 700, color: '#6b7280', textTransform: 'uppercase', letterSpacing: '2px' }}>Global (SHAP)</span>
+                            </div>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                                {shap_explanation.map((item, idx) => (
+                                    <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                        <span style={{ fontSize: '11px', color: '#9ca3af', width: '60px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.feature}</span>
+                                        <div style={{ flex: 1, height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '99px', overflow: 'hidden' }}>
+                                            <motion.div
+                                                initial={{ width: 0 }}
+                                                animate={{ width: `${Math.min(Math.abs(item.value) * 150, 100)}%` }}
+                                                style={{ height: '100%', borderRadius: '99px', background: item.value > 0 ? '#3b82f6' : '#eab308' }}
+                                            />
+                                        </div>
+                                    </div>
                                 ))}
                             </div>
                         </div>

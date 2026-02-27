@@ -6,6 +6,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+from database import db, verify_db_connection
+
 app = FastAPI(title="Explainable AI Student Support API")
 
 app.add_middleware(
@@ -16,10 +18,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# MongoDB Connection
-MONGO_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017")
-client = AsyncIOMotorClient(MONGO_URL)
-db = client.student_support
+@app.on_event("startup")
+async def startup_db_client():
+    await verify_db_connection()
 
 from routes import auth, chat, admin
 
@@ -33,4 +34,8 @@ async def root():
 
 @app.get("/health")
 async def health():
-    return {"status": "healthy"}
+    db_ok = await verify_db_connection()
+    return {
+        "status": "healthy",
+        "database": "connected" if db_ok else "disconnected"
+    }
