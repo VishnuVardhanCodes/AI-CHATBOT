@@ -42,12 +42,12 @@ const Chatbot = () => {
         setLoading(true);
 
         try {
-            const res = await axios.post('http://localhost:8000/chat/', { message: text });
+            const res = await axios.post('http://localhost:8000/chat/query', { content: text, role: 'user' });
             const data = res.data;
             setMessages(prev => [...prev, {
                 sender: 'bot',
-                text: data.response,
-                prediction: data.prediction
+                text: data.answer,
+                prediction: data.explanation
             }]);
         } catch {
             setMessages(prev => [...prev, {
