@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, BrainCircuit, Mic, X, Sparkles } from 'lucide-react';
+import { Send, BrainCircuit, Mic, X, Sparkles, User } from 'lucide-react';
 import axios from 'axios';
 import XaiPanel from '../components/XaiPanel';
 
@@ -42,7 +42,7 @@ const Chatbot = () => {
         setLoading(true);
 
         try {
-            const res = await axios.post('http://localhost:8000/chat/query', { content: text, role: 'user' });
+            const res = await axios.post('/api/chat/query', { content: text, role: 'user' });
             const data = res.data;
             setMessages(prev => [...prev, {
                 sender: 'bot',
@@ -66,160 +66,129 @@ const Chatbot = () => {
     };
 
     return (
-        <div style={{ display: 'flex', height: 'calc(100vh - 128px)', gap: '20px' }}>
+        <div style={{ display: 'flex', height: 'calc(100vh - 128px)', gap: '20px', padding: '0 32px 32px' }}>
 
             {/* ── CHAT AREA ── */}
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', borderRadius: '24px', overflow: 'hidden', background: 'linear-gradient(160deg, rgba(15,12,30,0.95) 0%, rgba(6,6,8,0.99) 100%)', border: '1px solid rgba(255,255,255,0.07)' }}>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', borderRadius: '24px', overflow: 'hidden', background: '#ffffff', border: '1px solid rgba(0,0,0,0.06)', boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
 
                 {/* Chat Header */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)', background: 'rgba(255,255,255,0.02)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px', borderBottom: '1px solid rgba(0,0,0,0.04)', background: 'rgba(255,255,255,0.8)', backdropFilter: 'blur(10px)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                         <div style={{ position: 'relative' }}>
-                            <div style={{ width: '42px', height: '42px', borderRadius: '13px', background: 'linear-gradient(135deg,#8b5cf6,#6d28d9)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 14px rgba(139,92,246,0.4)' }}>
+                            <div style={{ width: '42px', height: '42px', borderRadius: '13px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 14px rgba(124,58,237,0.3)' }}>
                                 <BrainCircuit size={20} color="#fff" />
                             </div>
-                            <div style={{ position: 'absolute', bottom: '2px', right: '2px', width: '8px', height: '8px', borderRadius: '50%', background: '#10b981', border: '2px solid #060608', boxShadow: '0 0 6px #10b981' }} />
+                            <div style={{ position: 'absolute', bottom: '2px', right: '2px', width: '8px', height: '8px', borderRadius: '50%', background: '#10b981', border: '2px solid #fff' }} />
                         </div>
                         <div>
-                            <div style={{ fontWeight: 700, fontSize: '15px', color: '#f1f0f7' }}>XAI Assistant</div>
+                            <div style={{ fontWeight: 700, fontSize: '15px', color: '#1e293b' }}>XAI Assistant</div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11px', color: '#10b981' }}>
-                                <div style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#10b981', boxShadow: '0 0 5px #10b981', animation: 'pulse 2s infinite' }} />
+                                <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981' }} />
                                 Online · XAI Powered
                             </div>
                         </div>
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 12px', borderRadius: '99px', background: 'rgba(139,92,246,0.1)', border: '1px solid rgba(139,92,246,0.2)', fontSize: '11px', color: '#c4b5fd', fontWeight: 600 }}>
-                        <Sparkles size={10} /> Explainability Active
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 12px', borderRadius: '99px', background: 'rgba(124,58,237,0.08)', border: '1px solid rgba(124,58,237,0.15)', fontSize: '12px', color: '#7c3aed', fontWeight: 600 }}>
+                        <Sparkles size={11} /> Explainability Active
                     </div>
                 </div>
 
                 {/* Messages */}
-                <div style={{ flex: 1, overflowY: 'auto', padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px', scrollbarWidth: 'thin', scrollbarColor: 'rgba(139,92,246,0.3) transparent' }}>
+                <div style={{ flex: 1, overflowY: 'auto', padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
 
                     {/* Quick prompts */}
                     {messages.length <= 1 && (
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingBottom: '8px' }}>
-                            {quickPrompts.map((q, i) => (
-                                <button key={i} onClick={() => handleSend(null, q)} style={{ padding: '8px 16px', borderRadius: '99px', background: 'rgba(139,92,246,0.1)', border: '1px solid rgba(139,92,246,0.22)', color: '#c4b5fd', fontSize: '12px', fontWeight: 600, cursor: 'pointer', textAlign: 'left' }}>
-                                    {q}
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '20px' }}>
+                            {quickPrompts.map((p, i) => (
+                                <button
+                                    key={i}
+                                    onClick={() => handleSend(null, p)}
+                                    style={{ padding: '8px 16px', borderRadius: '12px', background: '#f8fafc', border: '1px solid rgba(0,0,0,0.06)', color: '#64748b', fontSize: '13px', cursor: 'pointer', transition: 'all 0.2s' }}
+                                    onMouseOver={e => { e.currentTarget.style.background = 'rgba(124,58,237,0.05)'; e.currentTarget.style.borderColor = 'rgba(124,58,237,0.2)'; e.currentTarget.style.color = '#7c3aed'; }}
+                                    onMouseOut={e => { e.currentTarget.style.background = '#f8fafc'; e.currentTarget.style.borderColor = 'rgba(0,0,0,0.06)'; e.currentTarget.style.color = '#64748b'; }}
+                                >
+                                    {p}
                                 </button>
                             ))}
                         </div>
                     )}
 
-                    <AnimatePresence initial={false}>
-                        {messages.map((msg, i) => (
-                            <motion.div
-                                key={i}
-                                initial={{ opacity: 0, y: 12 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.3 }}
-                                style={{ display: 'flex', flexDirection: msg.sender === 'user' ? 'row-reverse' : 'row', alignItems: 'flex-start', gap: '12px' }}
-                            >
-                                {/* Avatar */}
-                                <div style={{ width: '36px', height: '36px', borderRadius: '11px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 800, color: '#fff', ...(msg.sender === 'user' ? { background: 'linear-gradient(135deg,#8b5cf6,#6d28d9)' } : { background: 'rgba(139,92,246,0.18)', border: '1px solid rgba(139,92,246,0.28)' }) }}>
-                                    {msg.sender === 'user' ? 'JD' : <BrainCircuit size={16} color="#a78bfa" />}
+                    {messages.map((m, i) => (
+                        <div key={i} style={{ alignSelf: m.sender === 'user' ? 'flex-end' : 'flex-start', maxWidth: '80%', display: 'flex', gap: '12px', flexDirection: m.sender === 'user' ? 'row-reverse' : 'row' }}>
+                            <div style={{ width: '32px', height: '32px', borderRadius: '10px', background: m.sender === 'user' ? 'rgba(79,70,229,0.1)' : 'rgba(124,58,237,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: m.sender === 'user' ? '#4f46e5' : '#7c3aed', flexShrink: 0 }}>
+                                {m.sender === 'user' ? <User size={16} /> : <BrainCircuit size={16} />}
+                            </div>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                                <div className={m.sender === 'user' ? 'bubble-user' : 'bubble-bot'} style={{ padding: '12px 16px', borderRadius: m.sender === 'user' ? '20px 4px 20px 20px' : '4px 20px 20px 20px', fontSize: '14px', lineHeight: 1.5 }}>
+                                    {m.text}
                                 </div>
-
-                                {/* Bubble */}
-                                <div style={{ maxWidth: '72%', position: 'relative' }}>
-                                    <div
-                                        className={msg.sender === 'user' ? 'bubble-user' : 'bubble-bot'}
-                                        style={{ padding: '13px 18px', borderRadius: msg.sender === 'user' ? '18px 18px 0 18px' : '18px 18px 18px 0', fontSize: '14px', lineHeight: 1.65 }}
-                                    >
-                                        {msg.text}
-                                    </div>
-                                    {/* XAI badge on bot messages */}
-                                    {msg.sender === 'bot' && msg.prediction && (
+                                {m.sender === 'bot' && m.prediction && (
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                        <div style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8' }}>
+                                            {(m.prediction.confidence_score * 100).toFixed(0)}% Confidence ·
+                                        </div>
                                         <button
-                                            onClick={() => showXai(msg.prediction)}
-                                            style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '5px', padding: '4px 12px', borderRadius: '99px', background: 'rgba(139,92,246,0.12)', border: '1px solid rgba(139,92,246,0.25)', color: '#c4b5fd', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}
+                                            onClick={() => showXai(m.prediction)}
+                                            style={{ color: '#7c3aed', fontSize: '11px', fontWeight: 700, background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
                                         >
-                                            <Sparkles size={10} /> {(msg.prediction.confidence_score * 100).toFixed(0)}% Confidence · View XAI
+                                            View XAI
                                         </button>
-                                    )}
-                                </div>
-                            </motion.div>
-                        ))}
-                    </AnimatePresence>
-
-                    {/* Typing indicator */}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    ))}
                     {loading && (
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                            <div style={{ width: '36px', height: '36px', borderRadius: '11px', background: 'rgba(139,92,246,0.18)', border: '1px solid rgba(139,92,246,0.28)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                <BrainCircuit size={16} color="#a78bfa" />
+                        <div style={{ alignSelf: 'flex-start', display: 'flex', gap: '12px' }}>
+                            <div style={{ width: '32px', height: '32px', borderRadius: '10px', background: 'rgba(124,58,237,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#7c3aed' }}>
+                                <BrainCircuit size={16} />
                             </div>
-                            <div className="bubble-bot" style={{ padding: '14px 20px', borderRadius: '18px 18px 18px 0', display: 'flex', gap: '5px', alignItems: 'center' }}>
-                                {[0, 0.2, 0.4].map((d, i) => <div key={i} className="typing-dot" style={{ width: '8px', height: '8px', background: 'rgba(139,92,246,0.7)', borderRadius: '50%', animationDelay: `${d}s` }} />)}
+                            <div className="bubble-bot" style={{ padding: '12px 16px', borderRadius: '4px 20px 20px 20px', display: 'flex', gap: '4px' }}>
+                                <div className="typing-dot" style={{ width: '4px', height: '4px', background: '#7c3aed' }} />
+                                <div className="typing-dot" style={{ width: '4px', height: '4px', background: '#7c3aed' }} />
+                                <div className="typing-dot" style={{ width: '4px', height: '4px', background: '#7c3aed' }} />
                             </div>
-                        </motion.div>
+                        </div>
                     )}
                     <div ref={messagesEndRef} />
                 </div>
 
                 {/* Input Bar */}
-                <div style={{ padding: '16px 20px', borderTop: '1px solid rgba(255,255,255,0.06)', background: 'rgba(255,255,255,0.01)' }}>
-                    <form onSubmit={handleSend} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        {/* Mic button */}
-                        <button type="button" title="Voice input" style={{ width: '44px', height: '44px', borderRadius: '13px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#6b7280', flexShrink: 0 }}>
-                            <Mic size={17} />
+                <div style={{ padding: '20px 24px 24px', background: 'rgba(255,255,255,0.8)', borderTop: '1px solid rgba(0,0,0,0.04)' }}>
+                    <form onSubmit={handleSend} style={{ display: 'flex', gap: '12px', background: '#f8fafc', border: '1px solid rgba(0,0,0,0.06)', borderRadius: '18px', padding: '6px', transition: 'all 0.3s' }} className="input-glow">
+                        <button type="button" style={{ width: '38px', height: '38px', borderRadius: '12px', border: 'none', background: 'transparent', color: '#94a3b8', cursor: 'pointer' }}>
+                            <Mic size={18} />
                         </button>
-                        {/* Text input */}
                         <input
                             value={input}
-                            onChange={e => setInput(e.target.value)}
-                            placeholder="Ask anything about exams, admissions, fees…"
-                            className="input-glow"
-                            style={{ flex: 1, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '13px 20px', color: '#f1f0f7', fontSize: '14px', outline: 'none' }}
+                            onChange={(e) => setInput(e.target.value)}
+                            placeholder="Type your academic query here..."
+                            style={{ flex: 1, border: 'none', background: 'transparent', color: '#1e293b', fontSize: '14px', outline: 'none', padding: '0 4px' }}
                         />
-                        {/* Send button */}
                         <button
                             type="submit"
-                            disabled={loading || !input.trim()}
-                            className="btn-primary"
-                            style={{ width: '44px', height: '44px', borderRadius: '13px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: (loading || !input.trim()) ? 'not-allowed' : 'pointer', flexShrink: 0, opacity: (loading || !input.trim()) ? 0.5 : 1 }}
+                            style={{ width: '42px', height: '42px', borderRadius: '14px', background: 'linear-gradient(135deg, #7c3aed, #6d28d9)', border: 'none', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 4px 12px rgba(124,58,237,0.3)' }}
                         >
-                            <Send size={17} />
+                            <Send size={18} />
                         </button>
                     </form>
+                    <div style={{ textAlign: 'center', marginTop: '12px', fontSize: '10px', color: '#94a3b8', fontWeight: 500 }}>
+                        Powered by Explainable AI (XAI) · Aurora Knowledge Base
+                    </div>
                 </div>
             </div>
 
-            {/* ── XAI PANEL (desktop) ── */}
-            <div style={{ width: '300px', borderRadius: '24px', border: '1px solid rgba(255,255,255,0.07)', background: 'linear-gradient(160deg, rgba(15,12,30,0.92) 0%, rgba(6,6,8,0.98) 100%)', overflow: 'hidden', display: 'flex', flexDirection: 'column', flexShrink: 0 }}
-                className="xai-panel-desktop">
-                <style>{`@media (max-width: 1023px) { .xai-panel-desktop { display: none !important; } }`}</style>
-                <div style={{ padding: '18px 20px', borderBottom: '1px solid rgba(255,255,255,0.06)', background: 'rgba(255,255,255,0.02)' }}>
-                    <h3 style={{ fontSize: '13px', fontWeight: 700, color: '#f1f0f7', margin: 0 }}>AI Reasoning</h3>
-                    <p style={{ fontSize: '11px', color: '#6b7280', margin: '4px 0 0' }}>Click "View XAI" on any response</p>
-                </div>
-                <div style={{ flex: 1, overflow: 'hidden' }}>
-                    <XaiPanel prediction={selectedPrediction} />
-                </div>
-            </div>
-
-            {/* ── XAI PANEL MOBILE OVERLAY ── */}
+            {/* XAI SIDE PANEL PANEL */}
             <AnimatePresence>
                 {xaiOpen && (
                     <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
-                        onClick={() => setXaiOpen(false)}
+                        initial={{ x: 400, opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        exit={{ x: 400, opacity: 0 }}
+                        transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+                        style={{ width: '380px', height: '100%' }}
                     >
-                        <motion.div
-                            initial={{ y: '100%' }}
-                            animate={{ y: 0 }}
-                            exit={{ y: '100%' }}
-                            onClick={e => e.stopPropagation()}
-                            style={{ width: '100%', maxWidth: '480px', maxHeight: '70vh', background: '#0a0812', borderRadius: '24px 24px 0 0', border: '1px solid rgba(255,255,255,0.1)', overflow: 'hidden', position: 'relative' }}
-                        >
-                            <button onClick={() => setXaiOpen(false)} style={{ position: 'absolute', top: '14px', right: '14px', width: '30px', height: '30px', borderRadius: '99px', background: 'rgba(255,255,255,0.06)', border: 'none', cursor: 'pointer', color: '#9ca3af', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                <X size={14} />
-                            </button>
-                            <XaiPanel prediction={selectedPrediction} />
-                        </motion.div>
+                        <XaiPanel prediction={selectedPrediction} onClose={() => setXaiOpen(false)} />
                     </motion.div>
                 )}
             </AnimatePresence>

@@ -4,58 +4,75 @@ import Sidebar from '../components/Sidebar';
 import { Search, Bell, User } from 'lucide-react';
 
 const Dashboard = () => {
+    const username = localStorage.getItem('username') || "Student";
+
     return (
-        <div style={{ minHeight: '100vh', display: 'flex', background: 'linear-gradient(135deg, #050507 0%, #08050f 100%)' }}>
+        <div style={{ minHeight: '100vh', display: 'flex', background: '#f8fafc', color: '#1e293b' }}>
+            {/* Background patterns */}
+            <div className="bg-hero-pattern" style={{ position: 'fixed', inset: 0, opacity: 0.6, pointerEvents: 'none', zIndex: 0 }} />
+            <div className="bg-grid" style={{ position: 'fixed', inset: 0, opacity: 0.03, pointerEvents: 'none', zIndex: 0 }} />
+
             {/* Fixed Sidebar */}
             <Sidebar />
 
-            {/* Main Content — offset by sidebar width */}
-            <main style={{ flex: 1, marginLeft: '256px', display: 'flex', flexDirection: 'column', minHeight: '100vh', position: 'relative' }}>
-
-                {/* Ambient Glows */}
-                <div style={{ position: 'fixed', top: '15%', left: '50%', width: '500px', height: '500px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0, transform: 'translateX(-50%)' }} />
-                <div style={{ position: 'fixed', bottom: '10%', right: '5%', width: '400px', height: '400px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.05) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
-
-                {/* Sticky Header */}
+            <div style={{ marginLeft: '256px', flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', zIndex: 10 }}>
+                {/* Header */}
                 <header style={{
-                    position: 'sticky', top: 0, zIndex: 40,
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                    padding: '0 36px', height: '64px',
-                    background: 'rgba(5,5,7,0.85)',
-                    backdropFilter: 'blur(20px)',
-                    borderBottom: '1px solid rgba(255,255,255,0.06)'
+                    height: '72px',
+                    background: 'rgba(255,255,255,0.8)',
+                    backdropFilter: 'blur(12px)',
+                    borderBottom: '1px solid rgba(0,0,0,0.06)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '0 32px',
+                    position: 'sticky',
+                    top: 0,
+                    zIndex: 40
                 }}>
-                    {/* Search */}
-                    <div style={{ position: 'relative' }}>
-                        <Search size={15} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#4b5563' }} />
-                        <input
-                            type="text"
-                            placeholder="Search anything…"
-                            className="input-glow"
-                            style={{ width: '280px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '10px 14px 10px 38px', color: '#f1f0f7', fontSize: '13px', outline: 'none' }}
-                        />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                        <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#1e293b', margin: 0, letterSpacing: '-0.3px' }}>
+                            System <span className="gradient-text">Online</span>
+                        </h2>
+                        <div style={{ height: '20px', width: '1px', background: 'rgba(0,0,0,0.1)' }} />
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981', boxShadow: '0 0 10px rgba(16,185,129,0.3)' }} />
+                            <span style={{ fontSize: '13px', fontWeight: 600, color: '#64748b' }}>Live Mode</span>
+                        </div>
                     </div>
 
-                    {/* Right Controls */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                        {/* Status */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', borderRadius: '99px', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)', fontSize: '11px', fontWeight: 600, color: '#34d399' }}>
-                            <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981', boxShadow: '0 0 6px #10b981' }} />
-                            System Online
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+                        <div style={{ position: 'relative' }}>
+                            <Search size={18} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
+                            <input
+                                type="text"
+                                placeholder="Search information..."
+                                style={{
+                                    background: 'rgba(0,0,0,0.03)',
+                                    border: '1px solid rgba(0,0,0,0.06)',
+                                    borderRadius: '12px',
+                                    padding: '10px 16px 10px 40px',
+                                    color: '#1e293b',
+                                    fontSize: '13px',
+                                    width: '240px',
+                                    transition: 'all 0.2s'
+                                }}
+                                className="input-glow"
+                            />
                         </div>
-
-                        {/* Bell */}
-                        <button style={{ position: 'relative', width: '40px', height: '40px', borderRadius: '11px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#9ca3af' }}>
-                            <Bell size={17} />
-                            <div style={{ position: 'absolute', top: '8px', right: '9px', width: '6px', height: '6px', borderRadius: '50%', background: '#8b5cf6', boxShadow: '0 0 6px #8b5cf6' }} />
+                        <button style={{ width: '40px', height: '40px', borderRadius: '12px', border: '1px solid rgba(0,0,0,0.06)', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b', cursor: 'pointer', transition: 'all 0.2s' }}
+                            onMouseOver={e => { e.currentTarget.style.borderColor = 'rgba(124,58,237,0.3)'; e.currentTarget.style.color = '#7c3aed'; }}
+                            onMouseOut={e => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.06)'; e.currentTarget.style.color = '#64748b'; }}>
+                            <Bell size={18} />
                         </button>
-
                         {/* Avatar */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '6px 12px', borderRadius: '12px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', cursor: 'pointer' }}>
-                            <div style={{ width: '30px', height: '30px', borderRadius: '9px', background: 'linear-gradient(135deg,#8b5cf6,#6d28d9)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 800, color: '#fff' }}>JD</div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '6px 12px', borderRadius: '12px', background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', cursor: 'pointer' }}>
+                            <div style={{ width: '30px', height: '30px', borderRadius: '9px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
+                                <User size={16} />
+                            </div>
                             <div>
-                                <div style={{ fontSize: '12px', fontWeight: 700, color: '#f1f0f7', lineHeight: 1 }}>John Doe</div>
-                                <div style={{ fontSize: '10px', color: '#6b7280', marginTop: '2px' }}>Student</div>
+                                <div style={{ fontSize: '12px', fontWeight: 700, color: '#1e293b', lineHeight: 1, textTransform: 'capitalize' }}>{username}</div>
+                                <div style={{ fontSize: '10px', color: '#64748b', marginTop: '2px' }}>Student</div>
                             </div>
                         </div>
                     </div>
@@ -65,7 +82,7 @@ const Dashboard = () => {
                 <div style={{ flex: 1, padding: '32px', position: 'relative', zIndex: 1, overflowY: 'auto' }}>
                     <Outlet />
                 </div>
-            </main>
+            </div>
         </div>
     );
 };

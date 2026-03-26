@@ -1,41 +1,56 @@
-from fastapi import FastAPI, Depends, HTTPException, status
+import uvicorn
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
-import os
-from dotenv import load_dotenv
+from database import engine, Base
+from routes import auth, chat, analytics
+import logging
 
-load_dotenv()
+# Set up logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
-from database import db, verify_db_connection
+# Initialize FastAPI app
+app = FastAPI(
+    title="Explainable AI Student Chatbot Backend",
+    description="Intelligent chatbot with LIME-based explainability and Groq integration.",
+    version="1.0.0"
+)
 
-app = FastAPI(title="Explainable AI Student Support API")
+# Set up CORS
+origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-@app.on_event("startup")
-async def startup_db_client():
-    await verify_db_connection()
+# Initialize Database tables
+try:
+    Base.metadata.create_all(bind=engine)
+    logger.info("Database tables created successfully.")
+except Exception as e:
+    logger.error(f"Error creating database tables: {e}")
 
-from routes import auth, chat, admin
-
+# Include Routers
 app.include_router(auth.router)
 app.include_router(chat.router)
-app.include_router(admin.router)
+app.include_router(analytics.router)
 
 @app.get("/")
-async def root():
-    return {"message": "XAI Student Support API is running"}
-
-@app.get("/health")
-async def health():
-    db_ok = await verify_db_connection()
+def read_root():
     return {
-        "status": "healthy",
-        "database": "connected" if db_ok else "disconnected"
+        "message": "Welcome to XAI Student Chatbot API",
+        "status": "online",
+        "version": "1.0.0"
     }
+
+if __name__ == "__main__":
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)

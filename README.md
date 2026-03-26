@@ -149,6 +149,7 @@ pip install fastapi uvicorn motor scikit-learn numpy pandas python-jose passlib
 
 ```bash
 uvicorn main:app --reload
+python -m uvicorn main:app --port 8000 --reload
 ```
 
 Backend runs at:
